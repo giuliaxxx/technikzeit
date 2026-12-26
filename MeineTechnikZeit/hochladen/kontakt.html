@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – TechnikZeit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+  <header>
+    <a href="index.html">
+      <img src="logo.png" alt="TechnikZeit – zurück zur Startseite">
+    </a>
+    <h1>Technik<span>Zeit</span></h1>
+    <p>Technik. Einfach. Zeit für Sie.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Startseite</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="termin.html">Termin anfragen</a></li>
+      <li><a href="ueber_uns.html">Über uns</a></li>
+      <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <main class="kontakt-seite">
+    <h2>Kontakt</h2>
+
+    <p>
+      Sie haben eine Frage oder möchten mehr über unsere Unterstützung erfahren?
+      Schreiben Sie uns eine Nachricht.
+    </p>
+
+    <p>
+      Wenn Sie direkt einen passenden Termin anfragen möchten, nutzen Sie unser
+      <a href="termin.html">Anfrageformular</a>.
+    </p>
+
+    <details class="email-accordion">
+      <summary>Lieber per E-Mail kontaktieren?</summary>
+      <p>
+        Schreiben Sie mir direkt an
+        <a href="mailto:info@meinetechnikzeit.de">info@meinetechnikzeit.de</a>.
+      </p>
+    </details>
+
+    <p>
+      <strong>Hinweis:</strong> Dies ist eine Projekt-Demo. Ihre Angaben werden in einer Test-Datenbank gespeichert. Bitte geben Sie nur erfundene Daten ein.
+    </p>
+
+    <form id="kontakt-form">
+      <label for="name">Ihr Name:</label>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required>
+
+      <label for="email">Ihre E-Mail-Adresse:</label>
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="100" required>
+
+      <label for="nachricht">Ihre Nachricht:</label>
+      <textarea id="nachricht" name="nachricht" rows="5" maxlength="2000" required></textarea>
+
+      <button type="submit">Nachricht absenden</button>
+    </form>
+
+    <p id="kontakt-bestaetigung" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 TechnikZeit</p>
+    <p>Technik. Einfach. <span>Zeit für Sie.</span></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

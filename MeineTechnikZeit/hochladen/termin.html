@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termin anfragen – TechnikZeit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+  <header>
+    <a href="index.html">
+      <img src="logo.png" alt="TechnikZeit – zurück zur Startseite">
+    </a>
+    <h1>Technik<span>Zeit</span></h1>
+    <p>Technik. Einfach. Zeit für Sie.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Startseite</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="termin.html" aria-current="page">Termin anfragen</a></li>
+      <li><a href="ueber_uns.html">Über uns</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <main class="termin-seite">
+    <h2>Termin anfragen</h2>
+    <p>Schildern Sie uns kurz, wobei Sie Unterstützung benötigen und wann es Ihnen passt.</p>
+    <p>Sie möchten sich erst informieren? <a href="angebote.html">Hier finden Sie unsere Angebote.</a></p>
+
+    <p><strong>Hinweis:</strong> Dies ist eine Projekt-Demo. Ihre Angaben werden in einer Test-Datenbank gespeichert. Bitte geben Sie nur erfundene Daten ein.</p>
+
+    <form id="termin-form">
+      <label for="name">Ihr Name:</label>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required>
+
+      <label for="email">Ihre E-Mail-Adresse:</label>
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="100" required>
+
+      <label for="anfrage-fuer">Für wen möchten Sie Unterstützung anfragen?</label>
+      <select id="anfrage-fuer" name="anfrage-fuer" required>
+        <option value="">Bitte auswählen</option>
+        <option value="mich">Für mich selbst</option>
+        <option value="andere-person">Für eine andere Person</option>
+        <option value="gemeinschaft">Für eine Einrichtung oder Gemeinschaft</option>
+      </select>
+
+      <div id="person-name-feld" hidden>
+        <label for="name-unterstuetzte-person">Name der unterstützten Person:</label>
+        <input type="text" id="name-unterstuetzte-person" name="name-unterstuetzte-person" maxlength="100">
+      </div>
+
+      <div id="gemeinschaft-name-feld" hidden>
+        <label for="name-gemeinschaft">Name der Einrichtung oder Gemeinschaft:</label>
+        <input type="text" id="name-gemeinschaft" name="name-gemeinschaft" maxlength="100">
+      </div>
+
+      <label for="thema">Wobei benötigen Sie Unterstützung?</label>
+      <select id="thema" name="thema" required>
+        <option value="">Bitte auswählen</option>
+        <option>Smartphone oder Tablet</option>
+        <option>Computer oder Laptop</option>
+        <option>E-Mail und Internet</option>
+        <option>Online-Sicherheit</option>
+        <option>Online-Termine oder digitale Behördengänge</option>
+        <option>Etwas anderes</option>
+      </select>
+
+      <label for="ort">Wie möchten Sie die Unterstützung erhalten?</label>
+      <select id="ort" name="ort" required>
+        <option value="">Bitte auswählen</option>
+        <option>Vor Ort in Bochum und Umgebung</option>
+        <option>Online</option>
+      </select>
+
+      <label for="format">Welche Angebotsform interessiert Sie?</label>
+      <select id="format" name="format" required>
+        <option value="">Bitte auswählen</option>
+        <option>Einzelberatung</option>
+        <option>Gruppenkurs</option>
+        <option>Workshop</option>
+        <option>Vortrag</option>
+      </select>
+
+      <label for="datum">Wunschtermin:</label>
+      <input type="date" id="datum" name="datum" required>
+
+      <label for="uhrzeit">Uhrzeit:</label>
+      <input type="time" id="uhrzeit" name="uhrzeit" required>
+
+      <button type="submit">Anfrage absenden</button>
+    </form>
+
+    <p id="bestaetigung" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 TechnikZeit</p>
+    <p>Technik. Einfach. <span>Zeit für Sie.</span></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
