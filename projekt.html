@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projektdokumentation zur Website TechnikZeit im Rahmen der Übung Webprogrammierung.">
+  <meta name="keywords" content="Projektdokumentation, HTML5, Semantik, Webprogrammierung">
+  <meta name="author" content="Liana">
+  <title>Projektdokumentation – TechnikZeit</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+  <header>
+    <a href="index.html">
+      <img src="bilder/logo.svg" alt="Logo von TechnikZeit: eine Uhr" width="40" height="40">
+      TechnikZeit
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="leistungen.html">Leistungen</a></li>
+        <li><a href="index.html#so-funktionierts">So funktioniert's</a></li>
+        <li><a href="anfrage.html">Hilfe anfragen</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Projekt: TechnikZeit</h1>
+    <p>Dokumentation der Umsetzung im Rahmen der Webprogrammierung-Übung (B. Sc. Medieninformatik, WS 2026/27), Teil B: Grundgerüst in HTML.</p>
+
+    <!-- Kleines Inhaltsverzeichnis mit Sprungmarken -->
+    <nav>
+      <h2>Inhalt</h2>
+      <ol>
+        <li><a href="#projektidee">Projektidee</a></li>
+        <li><a href="#zielgruppe">Zielgruppe</a></li>
+        <li><a href="#planung">Projektplanung und Entwurf</a></li>
+        <li><a href="#seitenstruktur">Seitenstruktur</a></li>
+        <li><a href="#technik">Technische Beschreibung</a></li>
+        <li><a href="#technologien">Verwendete Technologien</a></li>
+        <li><a href="#besonderheiten">Besondere Aspekte</a></li>
+      </ol>
+    </nav>
+
+    <section id="projektidee">
+      <h2>1. Projektidee</h2>
+      <p>
+        <strong>TechnikZeit</strong> ist die Website eines (fiktiven) Angebots für persönliche Technikhilfe.
+        Menschen, die mit Smartphone, Computer, Drucker oder E-Mail nicht zurechtkommen, können sich über
+        die Leistungen informieren und über ein Formular Hilfe anfragen. Die Hilfe findet vor Ort,
+        per Telefon oder per Videoanruf statt.
+      </p>
+    </section>
+
+    <section id="zielgruppe">
+      <h2>2. Zielgruppe</h2>
+      <p>
+        Die Website richtet sich vor allem an ältere Menschen und an alle, die wenig Erfahrung mit Technik haben.
+        Deshalb sind die Texte kurz und ohne Fachbegriffe, und jede Seite hat einen klaren, gleichbleibenden Aufbau.
+        Eine zweite Zielgruppe sind Angehörige, die für ihre Eltern oder Großeltern Hilfe suchen.
+      </p>
+    </section>
+
+    <section id="planung">
+      <h2>3. Projektplanung und Entwurf</h2>
+      <p>Die Planung und die Wireframes aus Teil A gibt es hier als PDF:
+        <a href="dokumente/projektplanung.pdf" target="_blank">Projektplanung (PDF) öffnen</a>
+      </p>
+      <figure>
+        <img src="bilder/entwurf-wireframes.jpg" alt="Wireframes der fünf Seiten: Startseite, Leistungen, Leistungsdetails, Hilfe anfragen und Projektdokumentation" width="600">
+        <figcaption>Entwurf der fünf Seiten aus Teil A</figcaption>
+      </figure>
+    </section>
+
+    <section id="seitenstruktur">
+      <h2>4. Seitenstruktur</h2>
+      <ul>
+        <li><a href="index.html">Startseite</a> (index.html)
+          <ul>
+            <li><a href="leistungen.html">Leistungen</a> (leistungen.html) – Übersichtsseite
+              <ul>
+                <li><a href="details.html">Drucker einrichten</a> (details.html) – Detailseite</li>
+              </ul>
+            </li>
+            <li><a href="anfrage.html">Hilfe anfragen</a> (anfrage.html) – Formularseite</li>
+            <li>Projekt (projekt.html) – diese Dokumentation, erreichbar über den Fußbereich</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="technik">
+      <h2>5. Technische Beschreibung</h2>
+
+      <section>
+        <h3>5.1 Struktur der Seiten</h3>
+        <p>Alle Seiten haben dasselbe HTML5-Grundgerüst und denselben Aufbau:</p>
+        <ul>
+          <li><code>&lt;header&gt;</code> enthält das Logo (als Link zur Startseite) und die Hauptnavigation. Er ist auf allen Seiten gleich, damit sich Besucher sofort zurechtfinden.</li>
+          <li><code>&lt;nav&gt;</code> umschließt die Navigationslinks als ungeordnete Liste, weil die Links eine Gruppe gleichwertiger Punkte sind.</li>
+          <li><code>&lt;main&gt;</code> enthält den eigentlichen Inhalt der Seite. Es gibt pro Seite genau ein <code>&lt;main&gt;</code>.</li>
+          <li><code>&lt;section&gt;</code> gliedert den Hauptinhalt in thematische Abschnitte, die jeweils eine eigene Überschrift haben (z. B. „So funktioniert's“).</li>
+          <li><code>&lt;article&gt;</code> wird für die einzelnen Leistungen verwendet, weil jede Leistung ein in sich geschlossener Inhalt ist, der auch alleine verständlich wäre. Auf der Detailseite ist die ganze Leistungsbeschreibung ein <code>&lt;article&gt;</code>.</li>
+          <li><code>&lt;aside&gt;</code> enthält ergänzende Inhalte, die nicht zum Hauptthema gehören, z. B. „Noch Fragen?“ auf der Formularseite oder „Gut zu wissen“ auf der Leistungsseite.</li>
+          <li><code>&lt;footer&gt;</code> enthält eine zweite Navigation (inklusive Link zu dieser Dokumentation), die Kontaktdaten und den Copyright-Hinweis.</li>
+          <li>Überschriften sind sauber verschachtelt: genau eine <code>&lt;h1&gt;</code> pro Seite, darunter <code>&lt;h2&gt;</code> und <code>&lt;h3&gt;</code>.</li>
+        </ul>
+        <p><code>&lt;div&gt;</code> wird bewusst nicht verwendet, da es für alle Bereiche ein passendes semantisches Element gibt.</p>
+      </section>
+
+      <section>
+        <h3>5.2 Verwendete Elemente auf den Seiten</h3>
+
+        <table>
+          <caption>Kopfdaten</caption>
+          <thead>
+            <tr><th>Element</th><th>Verwendung und Begründung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Kennzeichnet das Dokument als HTML5.</td></tr>
+            <tr><td><code>&lt;html lang="de"&gt;</code></td><td>Sprachangabe Deutsch, wichtig z. B. für Screenreader und Suchmaschinen.</td></tr>
+            <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Zeichenkodierung UTF-8, damit Umlaute und Sonderzeichen korrekt angezeigt werden.</td></tr>
+            <tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>Sorgt dafür, dass die Seite auf Smartphones in der richtigen Breite angezeigt wird.</td></tr>
+            <tr><td><code>&lt;meta name="description"&gt;</code>, <code>keywords</code>, <code>author</code></td><td>Beschreibung, Schlagwörter und Autorin der Seite für Suchmaschinen.</td></tr>
+            <tr><td><code>&lt;title&gt;</code></td><td>Aussagekräftiger Titel pro Seite, der im Browser-Tab erscheint.</td></tr>
+            <tr><td><code>&lt;link rel="icon"&gt;</code></td><td>Bindet das Favicon (favicon.ico) ein.</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption>Textauszeichnungen</caption>
+          <thead>
+            <tr><th>Element</th><th>Verwendung und Begründung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;h1&gt;</code>–<code>&lt;h3&gt;</code></td><td>Überschriften in einer logischen Hierarchie.</td></tr>
+            <tr><td><code>&lt;p&gt;</code></td><td>Absätze für Fließtext.</td></tr>
+            <tr><td><code>&lt;strong&gt;</code></td><td>Wichtige Inhalte, z. B. „kostenlos“ oder die Schritte im Ablauf.</td></tr>
+            <tr><td><code>&lt;em&gt;</code></td><td>Betonung einzelner Wörter, z. B. „<em>selbst</em>“ auf der Detailseite.</td></tr>
+            <tr><td><code>&lt;small&gt;</code></td><td>Kleingedrucktes wie Copyright-Hinweis und Zusatzinfos.</td></tr>
+            <tr><td><code>&lt;address&gt;</code></td><td>Kontaktdaten im Fußbereich.</td></tr>
+            <tr><td><code>&lt;br&gt;</code></td><td>Zeilenumbrüche innerhalb der Adresse und zwischen Formularbeschriftung und Feld.</td></tr>
+            <tr><td><code>&lt;code&gt;</code></td><td>Kennzeichnet in dieser Dokumentation HTML-Quelltext.</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption>Links</caption>
+          <thead>
+            <tr><th>Art</th><th>Verwendung und Begründung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Relative Links</td><td>Alle internen Links nutzen relative Pfade (z. B. <code>leistungen.html</code>), damit die Website auch in einem anderen Ordner oder auf einem Server funktioniert.</td></tr>
+            <tr><td>Sprungmarken (Fragmente)</td><td><code>index.html#so-funktionierts</code> springt zum Ablauf auf der Startseite, <code>leistungen.html#email</code> zu einer bestimmten Leistung, und das Inhaltsverzeichnis hier springt zu den Abschnitten.</td></tr>
+            <tr><td><code>mailto:</code> und <code>tel:</code></td><td>Öffnen direkt das E-Mail-Programm bzw. die Telefon-App.</td></tr>
+            <tr><td><code>target="_blank"</code></td><td>Nur beim PDF der Projektplanung, damit die Website geöffnet bleibt.</td></tr>
+            <tr><td>Bild als Link</td><td>Das Logo im Kopfbereich führt zurück zur Startseite.</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption>Tabellen und Listen</caption>
+          <thead>
+            <tr><th>Element</th><th>Verwendung und Begründung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;ul&gt;</code></td><td>Navigation, Übersicht der Leistungen und Aufzählungen ohne feste Reihenfolge.</td></tr>
+            <tr><td><code>&lt;ol&gt;</code></td><td>Abläufe, bei denen die Reihenfolge wichtig ist („So funktioniert's“, Ablauf auf der Detailseite).</td></tr>
+            <tr><td>Verschachtelte <code>&lt;ul&gt;</code></td><td>Darstellung der Seitenstruktur in dieser Dokumentation.</td></tr>
+            <tr><td><code>&lt;table&gt;</code> mit <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td><td>Preisübersicht auf der Leistungsseite, weil die Daten zweidimensional sind (Leistung × Dauer × Preis). <code>colspan</code> wird für den Hinweis im Tabellenfuß verwendet.</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption>Bild, Video und Audio</caption>
+          <thead>
+            <tr><th>Element</th><th>Verwendung und Begründung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;img&gt;</code></td><td>Logo, Illustrationen und Icons. Inhaltliche Bilder haben einen beschreibenden <code>alt</code>-Text. Die Icons sind nur Dekoration und haben deshalb ein leeres <code>alt=""</code>, damit Screenreader sie überspringen.</td></tr>
+            <tr><td><code>&lt;figure&gt;</code> und <code>&lt;figcaption&gt;</code></td><td>Bilder mit Bildunterschrift, z. B. der Drucker auf der Detailseite und der Entwurf hier.</td></tr>
+            <tr><td><code>&lt;video&gt;</code> mit <code>&lt;source&gt;</code></td><td>Kurzes Anleitungsvideo auf der Detailseite, mit <code>controls</code> und einem Vorschaubild (<code>poster</code>). Ein Fallback-Text erscheint, falls der Browser das Video nicht abspielen kann.</td></tr>
+            <tr><td>Audio</td><td>Wird nicht verwendet, da es für die Zielgruppe keinen sinnvollen Einsatz gibt.</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption>Formular</caption>
+          <thead>
+            <tr><th>Element / Attribut</th><th>Verwendung und Begründung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;form&gt;</code></td><td>Anfrageformular. Da es noch keinen Server gibt, werden die Daten per <code>method="get"</code> an die Formularseite selbst geschickt.</td></tr>
+            <tr><td><code>&lt;fieldset&gt;</code> und <code>&lt;legend&gt;</code></td><td>Gruppieren die Felder in „Ihre Kontaktdaten“, „Ihr Anliegen“ und „Termin“.</td></tr>
+            <tr><td><code>&lt;label&gt;</code></td><td>Jedes Feld hat eine eindeutige Beschriftung (über <code>for</code>/<code>id</code> oder durch Umschließen), damit klar ist, was eingetragen werden soll.</td></tr>
+            <tr><td><code>type="text"</code>, <code>email</code>, <code>tel</code>, <code>number</code>, <code>date</code>, <code>radio</code>, <code>checkbox</code></td><td>Passende Eingabetypen: z. B. prüft <code>email</code> automatisch das Format, <code>date</code> zeigt einen Kalender.</td></tr>
+            <tr><td><code>&lt;select&gt;</code> mit <code>&lt;optgroup&gt;</code></td><td>Auswahl der Leistung, gruppiert nach „Geräte“ und „Internet“.</td></tr>
+            <tr><td><code>&lt;datalist&gt;</code></td><td>Vorschläge für das Gerät, man kann aber auch etwas Eigenes eintippen.</td></tr>
+            <tr><td><code>&lt;textarea&gt;</code></td><td>Längere Nachricht zum Anliegen.</td></tr>
+            <tr><td><code>required</code></td><td>Pflichtfelder: Name, E-Mail, Leistung, Anzahl, Art der Hilfe, Nachricht und Einwilligung.</td></tr>
+            <tr><td><code>minlength</code> / <code>maxlength</code></td><td>Name 2–60 Zeichen, Nachricht 20–1000 Zeichen.</td></tr>
+            <tr><td><code>min</code> / <code>max</code> / <code>step</code></td><td>Anzahl der Geräte 1–5, Wunschtermin nur in der Zukunft und bis Ende Juni 2027.</td></tr>
+            <tr><td><code>pattern</code> und <code>title</code></td><td>Telefonnummer darf nur Ziffern, Leerzeichen, +, / und - enthalten; <code>title</code> erklärt das bei falscher Eingabe.</td></tr>
+            <tr><td><code>placeholder</code></td><td>Beispiele für die erwartete Eingabe.</td></tr>
+            <tr><td><code>&lt;button&gt;</code></td><td>„Anfrage senden“ (<code>submit</code>) und „Eingaben löschen“ (<code>reset</code>).</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section id="technologien">
+      <h2>6. Verwendete Technologien</h2>
+      <ul>
+        <li><strong>HTML5</strong> – Struktur und Inhalt aller Seiten (Teil B, dieser Stand)</li>
+        <li><strong>CSS</strong> – Gestaltung nach dem Entwurf (folgt in Teil C)</li>
+        <li><strong>JavaScript</strong> – Interaktion, z. B. Details direkt in der Übersicht aufklappen (folgt in Teil D)</li>
+      </ul>
+    </section>
+
+    <section id="besonderheiten">
+      <h2>7. Besondere Aspekte</h2>
+      <ul>
+        <li>Der Navigationspunkt „So funktioniert's“ ist keine eigene Seite, sondern eine Sprungmarke auf der Startseite, weil der Ablauf nur aus vier kurzen Schritten besteht.</li>
+        <li>Die Interaktion in der Übersicht ist im Moment ein Link „Mehr erfahren“ zur Detailseite. In Teil D soll das mit JavaScript erweitert werden.</li>
+        <li>Die Dokumentationsseite ist nicht in der Hauptnavigation, sondern über den Link „Projekt“ im Fußbereich erreichbar.</li>
+        <li>Der Instagram-Link aus dem Entwurf wurde weggelassen, weil es kein echtes Profil gibt und keine toten Links entstehen sollen.</li>
+        <li>Ohne CSS sieht die Website noch sehr schlicht aus (wie vorgesehen).</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Fußbereich mit Kontaktinformationen und Impressum (auf allen Seiten gleich) -->
+  <footer>
+    <nav>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="leistungen.html">Leistungen</a></li>
+        <li><a href="index.html#so-funktionierts">So funktioniert's</a></li>
+        <li><a href="anfrage.html">Hilfe anfragen</a></li>
+        <li><a href="projekt.html">Projekt</a></li>
+      </ul>
+    </nav>
+    <address>
+      TechnikZeit<br>
+      E-Mail: <a href="mailto:hallo@technikzeit.example">hallo@technikzeit.example</a><br>
+      Telefon: <a href="tel:+492111234567">0211 1234567</a>
+    </address>
+    <p><small>&copy; 2026 TechnikZeit – Studienprojekt im Modul Webprogrammierung.</small></p>
+  </footer>
+
+</body>
+</html>
